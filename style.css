@@ -1,0 +1,221 @@
+:root{
+    --background: #111214;
+    --surface: #1c1d1f;
+    --surface-border: #3a3c43;
+    --muted: #6a6d76;
+    --accent-color: #23f2bc;
+    --text-color: #f4f4f5;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+body{
+    min-height: 100vh;
+    padding: 48px 20px 64px;
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1{
+    margin-bottom: 34px;
+    font-size: clamp(3.2rem, 10vw, 5rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-align: center;
+    color: var(--accent-color);
+}
+
+.wrapper{
+    width: min(100%, 1120px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+form{
+    position: relative;
+}
+
+form input{
+    width: 100%;
+    padding: 22px 180px 22px 32px;
+    background: transparent;
+    border: 2px solid var(--surface-border);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--text-color);
+    caret-color: var(--accent-color);
+}
+
+form input::placeholder{
+    color: #8a8c92;
+}
+
+form input:focus{
+    outline: none;
+    border-color: #5a5d67;
+}
+
+#add-button{
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    min-width: 170px;
+    height: calc(100% - 4px);
+    border: none;
+    border-radius: 999px;
+    background-color: var(--accent-color);
+    color: #111214;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 200ms ease, filter 200ms ease;
+}
+
+#add-button:hover,
+#add-button:focus-visible{
+    transform: translateY(-50%) scale(1.02);
+    filter: brightness(1.04);
+}
+
+#todo-list{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.todo{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-height: 92px;
+    padding: 0 24px;
+    background-color: var(--surface);
+    border-radius: 24px;
+}
+
+.todo input[type="checkbox"]{
+    display: none;
+}
+
+.custom-checkbox{
+    width: 44px;
+    height: 44px;
+    border: 3px solid var(--accent-color);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.custom-checkbox svg{
+    width: 28px;
+    height: 28px;
+    fill: #0f1113;
+    opacity: 0;
+    transform: scale(0.65);
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.todo input[type="checkbox"]:checked + .custom-checkbox{
+    background-color: var(--accent-color);
+}
+
+.todo input[type="checkbox"]:checked + .custom-checkbox svg{
+    opacity: 1;
+    transform: scale(1);
+}
+
+.todo-text{
+    flex: 1;
+    font-size: 1.15rem;
+    color: var(--text-color);
+    transition: color 200ms ease, opacity 200ms ease, text-decoration-color 200ms ease;
+}
+
+.todo input[type="checkbox"]:checked ~ .todo-text{
+    color: var(--muted);
+    opacity: 0.7;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+}
+
+.delete-button{
+    background: none;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #5f626a;
+    cursor: pointer;
+    transition: color 200ms ease, transform 200ms ease;
+}
+
+.delete-button svg{
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+
+.delete-button:hover,
+.delete-button:focus-visible{
+    color: #ff4d4f;
+    transform: scale(1.08);
+}
+
+@media (max-width: 500px){
+    body{
+        padding: 36px 14px 48px;
+    }
+
+    form input{
+        padding: 18px 24px;
+        padding-right: 24px;
+    }
+
+    #add-button{
+        position: static;
+        transform: none;
+        width: 100%;
+        height: 58px;
+        margin-top: 12px;
+    }
+
+    #add-button:hover,
+    #add-button:focus-visible{
+        transform: scale(1.01);
+    }
+
+    .todo{
+        gap: 16px;
+        min-height: 82px;
+        padding: 0 18px;
+    }
+
+    .todo-text{
+        font-size: 1rem;
+    }
+    h1{
+        margin-top: 50px;
+        font-size: 15vw;
+    }
+}
